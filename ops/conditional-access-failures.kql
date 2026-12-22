@@ -1,0 +1,9 @@
+// Conditional Access failure investigation
+// Illustrative sample; review and test with authorized access.
+SigninLogs
+| where TimeGenerated > ago(7d)
+| where ConditionalAccessStatus =~ "failure"
+| summarize Failures=count(), AffectedUsers=dcount(UserPrincipalName),
+    ErrorCodes=make_set(ResultType, 15)
+    by AppDisplayName, bin(TimeGenerated, 1d)
+| order by TimeGenerated desc, Failures desc

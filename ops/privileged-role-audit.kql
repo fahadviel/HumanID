@@ -1,0 +1,8 @@
+// Privileged-role activity review
+// Illustrative sample; review and test with authorized access.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where Category =~ "RoleManagement"
+| project TimeGenerated, OperationName, Result,
+    InitiatedBy, TargetResources, CorrelationId
+| order by TimeGenerated desc
