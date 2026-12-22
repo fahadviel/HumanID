@@ -2,12 +2,24 @@
 
 A hands-on reference implementation for designing **privacy-aware digital identity systems**, focused on explicit trust boundaries, least privilege, short-lived signed claims, replay prevention, data minimisation and object-level authorization.
 
-**Maintainer:** Fahad Ahmad · Cloud Security & Identity Engineering  
+**Maintainer:** Fahad Ahmad · Cloud, Security, Infrastructure & Modern Workplace Engineering  
 [Professional portfolio](https://fahad-ahmad-portfolio.vercel.app)
 
 > Status: educational security reference, not a production identity provider, identity-verification service, or proof of personhood. All demo accounts and keys are synthetic. This repository is independent of employer systems and contains no customer data or proprietary production scripts.
 
-## Engineering capabilities
+## Enterprise engineering workbench
+
+Expanded portfolio covering **endpoint engineering, endpoint security, cloud engineering, cloud security, modern workplace, IAM/PAM, vulnerability management, SOC operations and infrastructure automation**.
+
+- [Practice map and execution instructions](enterprise/README.md)
+- [Azure / hybrid infrastructure migration and security control architecture](enterprise/architecture.md)
+- [Evidence-aware endpoint, workload and vulnerability assessment engine](enterprise/src/assessment.mjs) — eight additional automated tests.
+- [Read-only Intune inventory](enterprise/examples/intune-inventory.ps1) and [macOS readiness checks](enterprise/examples/macos-readiness.sh).
+- [Sentinel identity correlation](enterprise/examples/identity-correlation.kql) and [Defender endpoint exposure hunting](enterprise/examples/endpoint-hunt.kql).
+
+Run `npm test` for both labs (23 tests locally passed). Cloud scripts and KQL are reference examples requiring authorized environment validation.
+
+## Identity engineering capabilities
 
 | Domain | Demonstrated design |
 |---|---|
@@ -16,7 +28,7 @@ A hands-on reference implementation for designing **privacy-aware digital identi
 | Replay resistance | One-time presentation consumption with expiry and bounded memory; documented migration to a shared atomic store. |
 | Zero Trust authorization | Tenant isolation, object ownership, expiring consent grants and explicit property allowlists. |
 | Secure operations | Fail-closed issuer status checks, documented incident response, least-privilege monitoring and audit design. |
-| Engineering quality | 15 passing automated security tests on Node.js; no external runtime dependencies. |
+| Engineering quality | 15 identity-focused automated security tests on Node.js; no external runtime dependencies. |
 
 ## Reference architecture
 
