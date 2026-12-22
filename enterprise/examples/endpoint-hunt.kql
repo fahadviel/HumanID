@@ -1,0 +1,14 @@
+// Defender XDR: exposure inventory, not proof of an attack.
+// Verify remediation availability and device business criticality.
+DeviceTvmSoftwareVulnerabilities
+| where VulnerabilitySeverityLevel in~ ("High", "Critical")
+| summarize CVEs=dcount(CveId), SampleCVEs=make_set(CveId, 20)
+    by DeviceId, DeviceName, VulnerabilitySeverityLevel
+| join kind=leftouter (
+    DeviceInfo
+    | where Timestamp > ago(7d)
+    | summarize arg_max(Timestamp, OSPlatform, OSVersion) by DeviceId
+    | project DeviceId, OSPlatform, OSVersion, LastSeen=Timestamp
+) on DeviceId
+| project DeviceName, VulnerabilitySeverityLevel, CVEs, SampleCVEs, OSPlatform, OSVersion, LastSeen
+| order by CVEs desc
