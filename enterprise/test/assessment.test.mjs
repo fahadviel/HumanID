@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assess } from '../src/assessment.mjs';
+test('healthy endpoint yields no finding', () => assert.deepEqual(assess({devices:[{id:'a',encrypted:true,edrHealthy:true,compliant:true,daysSinceCheckIn:0}]}), []));
+test('critical endpoint control failure is urgent', () => assert.equal(assess({devices:[{id:'a',critical:true,encrypted:false} ]})[0].severity,'urgent'));
+test('unknown evidence does not pass', () => assert.equal(assess({workloads:[{id:'w'}]}).length,4));
+test('stale endpoint telemetry remains reviewable', () => assert.ok(assess({devices:[{id:'a',daysSinceCheckIn:8}]}).some(x=>x.control==='telemetry')));
+test('known exploited externally exposed weakness outranks CVSS alone', () => assert.equal(assess({vulnerabilities:[{asset:'a',cve:'x',cvss:10},{asset:'b',cve:'y',knownExploited:true,internetExposed:true} ]})[0].asset,'b'));
+test('verified remediation is suppressed', () => assert.deepEqual(assess({vulnerabilities:[{asset:'a',cve:'x',remediated:true}]}),[]));
+test('invalid score remains incomplete evidence', () => assert.match(assess({vulnerabilities:[{asset:'a',cve:'x',cvss:11,epss:-1}]})[0].reason,/incomplete/));
+test('malformed identifiers fail validation', () => assert.throws(()=>assess({devices:[{}]})));
