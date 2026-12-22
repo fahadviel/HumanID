@@ -1,0 +1,15 @@
+// Sentinel / SigninLogs: correlate repeated failures followed by success.
+// Review legitimate retries, NAT/shared addresses and CA error details.
+let Failures = SigninLogs
+| where TimeGenerated > ago(24h) and ResultType != "0"
+| summarize Failures=count(), LastFailure=max(TimeGenerated)
+    by UserPrincipalName, IPAddress, Window=bin(TimeGenerated, 15m)
+| where Failures >= 5;
+Failures
+| join kind=inner (SigninLogs
+    | where TimeGenerated > ago(24h) and ResultType == "0"
+    | project UserPrincipalName, IPAddress, Success=TimeGenerated, AppDisplayName, CorrelationId)
+    on UserPrincipalName, IPAddress
+| where Success between (LastFailure .. (LastFailure + 30m))
+| project UserPrincipalName, IPAddress, Failures, LastFailure, Success, AppDisplayName, CorrelationId
+| order by Success desc
